@@ -1,0 +1,19 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Voiture{% endblock %}
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset('styles/app.css') }}">
+{% endblock %}
+
+{% block body %}
+    {% include 'partials/header.html.twig' %}
+    <main>
+        <section class="acceuil">
+            <h1>Trouvez votre prochaine annonce voiture en quelques clics </h1>
+            <a href="{{ path('homepage') }}">Découvrir les annonces</a>
+        </section>
+    </main>
+    {% include 'partials/footer.html.twig' %}
+{% endblock %}
