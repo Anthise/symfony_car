@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Annonce{% endblock %}
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset('styles/app.css') }}">
+{% endblock %}
+{% block body %}
+    {% include 'partials/header.html.twig' %} 
+    {% include 'partials/footer.html.twig' %} 
+{% endblock %}
