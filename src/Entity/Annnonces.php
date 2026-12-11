@@ -1,0 +1,178 @@
+<?php
+
+namespace App\Entity;
+
+use App\Repository\AnnnoncesRepository;
+use Doctrine\DBAL\Types\Types;
+use Doctrine\ORM\Mapping as ORM;
+
+#[ORM\Entity(repositoryClass: AnnnoncesRepository::class)]
+class Annnonces
+{
+    #[ORM\Id]
+    #[ORM\GeneratedValue]
+    #[ORM\Column]
+    private ?int $id = null;
+
+    #[ORM\Column(length: 255)]
+    private ?string $marque = null;
+
+    #[ORM\Column(length: 255)]
+    private ?string $modele = null;
+
+    #[ORM\Column]
+    private ?int $kilometrage = null;
+
+    #[ORM\Column(type: Types::DECIMAL, precision: 10, scale: 0)]
+    private ?string $prix = null;
+
+    #[ORM\Column]
+    private ?int $nombreProprietaires = null;
+
+    #[ORM\Column]
+    private ?int $cylindree = null;
+
+    #[ORM\Column]
+    private ?int $puissance = null;
+
+    #[ORM\Column(length: 255)]
+    private ?string $carburant = null;
+
+    #[ORM\Column]
+    private ?int $anneMiseEnCirculation = null;
+
+    #[ORM\Column(type: Types::TEXT)]
+    private ?string $description = null;
+
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+
+    public function setId(int $id): static
+    {
+        $this->id = $id;
+
+        return $this;
+    }
+
+    public function getMarque(): ?string
+    {
+        return $this->marque;
+    }
+
+    public function setMarque(string $marque): static
+    {
+        $this->marque = $marque;
+
+        return $this;
+    }
+
+    public function getModele(): ?string
+    {
+        return $this->modele;
+    }
+
+    public function setModele(string $modele): static
+    {
+        $this->modele = $modele;
+
+        return $this;
+    }
+
+    public function getKilometrage(): ?int
+    {
+        return $this->kilometrage;
+    }
+
+    public function setKilometrage(int $kilometrage): static
+    {
+        $this->kilometrage = $kilometrage;
+
+        return $this;
+    }
+
+    public function getPrix(): ?string
+    {
+        return $this->prix;
+    }
+
+    public function setPrix(string $prix): static
+    {
+        $this->prix = $prix;
+
+        return $this;
+    }
+
+    public function getNombreProprietaires(): ?int
+    {
+        return $this->nombreProprietaires;
+    }
+
+    public function setNombreProprietaires(int $nombreProprietaires): static
+    {
+        $this->nombreProprietaires = $nombreProprietaires;
+
+        return $this;
+    }
+
+    public function getCylindree(): ?int
+    {
+        return $this->cylindree;
+    }
+
+    public function setCylindree(int $cylindree): static
+    {
+        $this->cylindree = $cylindree;
+
+        return $this;
+    }
+
+    public function getPuissance(): ?int
+    {
+        return $this->puissance;
+    }
+
+    public function setPuissance(int $puissance): static
+    {
+        $this->puissance = $puissance;
+
+        return $this;
+    }
+
+    public function getCarburant(): ?string
+    {
+        return $this->carburant;
+    }
+
+    public function setCarburant(string $carburant): static
+    {
+        $this->carburant = $carburant;
+
+        return $this;
+    }
+
+    public function getAnneMiseEnCirculation(): ?int
+    {
+        return $this->anneMiseEnCirculation;
+    }
+
+    public function setAnneMiseEnCirculation(int $anneMiseEnCirculation): static
+    {
+        $this->anneMiseEnCirculation = $anneMiseEnCirculation;
+
+        return $this;
+    }
+
+    public function getDescription(): ?string
+    {
+        return $this->description;
+    }
+
+    public function setDescription(string $description): static
+    {
+        $this->description = $description;
+
+        return $this;
+    }
+}

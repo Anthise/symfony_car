@@ -2,17 +2,20 @@
 
 namespace App\Controller;
 
+use App\Repository\AnnnoncesRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
-final class AdController extends AbstractController
+class AdController extends AbstractController
 {
     #[Route('/ad', name: 'app_ad')]
-    public function index(): Response
+    public function index(AnnnoncesRepository $repository): Response
     {
+        $annonces = $repository->findAll();
+
         return $this->render('ad/index.html.twig', [
-            'controller_name' => 'AdController',
+            'annonces' => $annonces,
         ]);
     }
 }

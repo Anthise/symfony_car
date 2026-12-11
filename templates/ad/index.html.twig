@@ -1,11 +1,46 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Annonce{% endblock %}
+{% block title %}Annonces{% endblock %}
 
 {% block stylesheets %}
     <link rel="stylesheet" href="{{ asset('styles/app.css') }}">
 {% endblock %}
+
 {% block body %}
-    {% include 'partials/header.html.twig' %} 
-    {% include 'partials/footer.html.twig' %} 
+
+    {% include 'partials/header.html.twig' %}
+
+    <main>
+        <h1>Nos annonces</h1>
+
+        <div class="annonces">
+
+            {% for annonce in annonces %}
+
+                <article class="annonce">
+
+                    <h2>{{ annonce.marque }} {{ annonce.modele }}</h2>
+
+                    <p>Prix : {{ annonce.prix }} €</p>
+                    <p>Kilométrage : {{ annonce.kilometrage }} km</p>
+                    <p>Propriétaires : {{ annonce.nombreProprietaires }}</p>
+                    <p>Cylindrée : {{ annonce.cylindree }} cm³</p>
+                    <p>Puissance : {{ annonce.puissance }} ch</p>
+                    <p>Carburant : {{ annonce.carburant }}</p>
+                    <p>Année : {{ annonce.anneMiseEnCirculation }}</p>
+                    <p>{{ annonce.description }}</p>
+
+                </article>
+
+            {% else %}
+
+                <p>Aucune annonce disponible.</p>
+
+            {% endfor %}
+
+        </div>
+    </main>
+
+    {% include 'partials/footer.html.twig' %}
+
 {% endblock %}

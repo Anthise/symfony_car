@@ -5,7 +5,7 @@
 }
 
 nav {
-    height: 70px;
+    height: 100px;
     background: #111;
     display: flex;
     align-items: center;
@@ -46,7 +46,51 @@ nav a {
     text-decoration: none;
     font-weight: bold;
 }
+.annonces {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    padding: 30px;
+}
 
+.annonce {
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 25px;
+    transition: 0.3s ease;
+}
+
+.annonce:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.annonce h2 {
+    font-size: 24px;
+    color: #222;
+    margin-bottom: 20px;
+}
+
+.annonce p {
+    font-size: 14px;
+    color: #555;
+    margin: 8px 0;
+    line-height: 1.5;
+}
+
+.annonce p:first-of-type {
+    font-size: 25px;
+    font-weight: bold;
+    color: #111;
+    margin-bottom: 20px;
+}
+
+.annonce p:last-of-type {
+    border-top: 1px solid #ddd;
+    padding-top: 15px;
+    margin-top: 20px;
+}
 footer {
     background: #111;
     color: gold;

@@ -1,0 +1,73 @@
+<?php
+
+namespace App\DataFixtures;
+
+use App\Entity\Annnonces;
+use Doctrine\Bundle\FixturesBundle\Fixture;
+use Doctrine\Persistence\ObjectManager;
+use Faker\Factory;
+
+class AppFixtures extends Fixture
+{
+    public function load(ObjectManager $manager): void
+    {
+        $faker = Factory::create('fr_BE');
+
+        $voitures = [
+            'BMW' => ['M3', 'M4', 'Serie 1', 'X5'],
+            'Audi' => ['A3', 'A4', 'RS3', 'RS6'],
+            'Mercedes' => ['Classe A', 'Classe C', 'CLA'],
+            'Porsche' => ['911', 'Cayman', 'Boxster'],
+            'Volkswagen' => ['Golf', 'Polo', 'Passat'],
+            'Toyota' => ['Yaris', 'Corolla', 'Supra'],
+            'Renault' => ['Clio', 'Megane', 'Captur'],
+            'Peugeot' => ['208', '308', '3008'],
+            'Ford' => ['Fiesta', 'Focus', 'Mustang'],
+            'Honda' => ['Civic', 'Jazz', 'CR-V'],
+        ];
+
+        for ($i = 0; $i < 30; $i++) {
+
+            $annonce = new Annnonces();
+
+            $marque = $faker->randomElement(array_keys($voitures));
+
+            $annonce->setMarque($marque);
+            $annonce->setModele(
+                $faker->randomElement($voitures[$marque])
+            );
+            $annonce->setKilometrage(
+                $faker->numberBetween(5000, 200000)
+            );
+            $annonce->setPrix(
+                $faker->numberBetween(5000, 100000)
+            );
+            $annonce->setNombreProprietaires(
+                $faker->numberBetween(1, 4)
+            );
+            $annonce->setCylindree(
+                $faker->numberBetween(1000, 4000)
+            );
+            $annonce->setPuissance(
+                $faker->numberBetween(75, 500)
+            );
+            $annonce->setCarburant(
+                $faker->randomElement([
+                    'Essence',
+                    'Diesel',
+                    'Hybride'
+                ])
+            );
+            $annonce->setAnneMiseEnCirculation(
+                $faker->numberBetween(2010, 2026)
+            );
+            $annonce->setDescription(
+                $faker->paragraph(4)
+            );
+
+            $manager->persist($annonce);
+        }
+
+        $manager->flush();
+    }
+}
