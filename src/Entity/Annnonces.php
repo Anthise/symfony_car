@@ -47,6 +47,12 @@ class Annnonces
     #[ORM\Column(length: 255, nullable: true)]
     private ?string $image = null;
 
+    #[ORM\Column(length: 255, nullable: true)]
+    private ?string $transmission = null;
+
+    #[ORM\Column(type: Types::TEXT, nullable: true)]
+    private ?string $options = null;
+
     public function getId(): ?int
     {
         return $this->id;
@@ -187,6 +193,30 @@ class Annnonces
     public function setImage(?string $image): static
     {
         $this->image = $image;
+
+        return $this;
+    }
+
+    public function getTransmission(): ?string
+    {
+        return $this->transmission;
+    }
+
+    public function setTransmission(?string $transmission): static
+    {
+        $this->transmission = $transmission;
+
+        return $this;
+    }
+
+    public function getOptions(): ?string
+    {
+        return $this->options;
+    }
+
+    public function setOptions(?string $options): static
+    {
+        $this->options = $options;
 
         return $this;
     }

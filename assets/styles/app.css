@@ -98,6 +98,46 @@ nav a {
     border-radius: 8px;
     margin-bottom: 15px;
 }
+
+.detail-voiture {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.detail-contenu {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 40px;
+}
+
+.image-couverture {
+    width: 100%;
+    border-radius: 8px;
+}
+
+.detail-informations {
+    padding: 25px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+.detail-informations h2 {
+    font-size: 32px;
+    margin-bottom: 25px;
+}
+
+.detail-informations p {
+    padding: 12px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.detail-description,
+.detail-options {
+    margin-top: 40px;
+}
+
+
 footer {
     background: #111;
     color: gold;

@@ -29,7 +29,8 @@
                     <p>Kilométrage : {{ annonce.kilometrage|number_format(0, ',', ' ') }} km</p>
 
                     <p>Prix : {{ annonce.prix|number_format(0, ',', ' ') }} €</p>
-
+                    
+                    <a href="{{ path('app_ad_show', {'id': annonce.id}) }}"> Voir le véhicule</a>
                 </article>
 
             {% else %}

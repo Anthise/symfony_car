@@ -75,7 +75,23 @@ class AppFixtures extends Fixture
                 . $brand . '/'
                 . $model . '/medium.webp'
             );
+            $annonce->setTransmission(
+                $faker->randomElement(['Manuelle', 'Automatique'])
+            );
 
+            $annonce->setOptions(
+                implode("\n", $faker->randomElements([
+                    'Climatisation automatique',
+                    'Sièges chauffants',
+                    'GPS',
+                    'Caméra de recul',
+                    'Bluetooth',
+                    'Régulateur de vitesse',
+                    'Toit ouvrant',
+                    'Jantes en aluminium'
+                ], 4))
+            );
+            
             $manager->persist($annonce);
         }
 

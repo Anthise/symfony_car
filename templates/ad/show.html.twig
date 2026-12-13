@@ -1,0 +1,65 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}
+    {{ annonce.marque }} {{ annonce.modele }}
+{% endblock %}
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset('styles/app.css') }}">
+{% endblock %}
+
+{% block body %}
+
+    {% include 'partials/header.html.twig' %}
+
+    <main class="detail-voiture">
+
+        <a href="{{ path('app_ad') }}">Retour aux annonces</a>
+
+        <h1>{{ annonce.marque }} {{ annonce.modele }}</h1>
+
+        <div class="detail-contenu">
+
+            <div class="detail-images">
+                <img class="image-couverture"
+                     src="{{ annonce.image }}"
+                     alt="{{ annonce.marque }} {{ annonce.modele }}">
+            </div>
+
+            <div class="detail-informations">
+
+                <h2>{{ annonce.prix|number_format(0, ',', ' ') }} €</h2>
+
+                <p>Kilométrage : {{ annonce.kilometrage }} km</p>
+
+                <p>Nombre de propriétaires : {{ annonce.nombreProprietaires }}</p>
+
+                <p>Cylindrée : {{ annonce.cylindree }} cm³</p>
+
+                <p>Puissance : {{ annonce.puissance }} ch</p>
+
+                <p>Carburant : {{ annonce.carburant }}</p>
+
+                <p>Année : {{ annonce.anneMiseEnCirculation }}</p>
+
+                <p>Transmission : {{ annonce.transmission }}</p>
+
+            </div>
+
+        </div>
+
+        <section class="detail-description">
+            <h2>Description</h2>
+            <p>{{ annonce.description }}</p>
+        </section>
+
+        <section class="detail-options">
+            <h2>Options</h2>
+            <p>{{ annonce.options|nl2br }}</p>
+        </section>
+
+    </main>
+
+    {% include 'partials/footer.html.twig' %}
+
+{% endblock %}
