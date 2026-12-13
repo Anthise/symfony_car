@@ -1,0 +1,22 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Page introuvable{% endblock %}
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset('styles/app.css') }}">
+{% endblock %}
+
+{% block body %}
+
+    {% include 'partials/header.html.twig' %}
+
+        <h1>404</h1>
+
+        <a href="{{ path('app_ad') }}">
+            Retour aux annonces
+        </a>
+
+
+    {% include 'partials/footer.html.twig' %}
+
+{% endblock %}

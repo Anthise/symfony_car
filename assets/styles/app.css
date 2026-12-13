@@ -137,7 +137,80 @@ nav a {
     margin-top: 40px;
 }
 
+.ajout-voiture {
+    max-width: 800px;
+    margin: 50px auto;
+    padding: 30px;
+}
 
+.ajout-voiture h1 {
+    font-size: 30px;
+    margin-bottom: 30px;
+}
+
+.ajout-voiture form {
+    background-color: #fff;
+    padding: 30px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+.ajout-voiture label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.ajout-voiture input,
+.ajout-voiture select,
+.ajout-voiture textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+    font-size: 15px;
+}
+
+.ajout-voiture input:focus,
+.ajout-voiture select:focus,
+.ajout-voiture textarea:focus {
+    outline: none;
+    border-color: #333;
+}
+
+.ajout-voiture textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.ajout-voiture button {
+    width: 100%;
+    padding: 15px;
+    background-color: #222;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.ajout-voiture button:hover {
+    background-color: #444;
+}
+
+.ajout-voiture a {
+    display: inline-block;
+    margin-top: 20px;
+    color: #333;
+    text-decoration: none;
+}
+
+.ajout-voiture a:hover {
+    text-decoration: underline;
+}
 footer {
     background: #111;
     color: gold;
