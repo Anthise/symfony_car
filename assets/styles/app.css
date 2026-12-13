@@ -91,6 +91,13 @@ nav a {
     padding-top: 15px;
     margin-top: 20px;
 }
+.annonce img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
 footer {
     background: #111;
     color: gold;

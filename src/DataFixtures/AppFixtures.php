@@ -14,16 +14,16 @@ class AppFixtures extends Fixture
         $faker = Factory::create('fr_BE');
 
         $voitures = [
-            'BMW' => ['M3', 'M4', 'Serie 1', 'X5'],
-            'Audi' => ['A3', 'A4', 'RS3', 'RS6'],
-            'Mercedes' => ['Classe A', 'Classe C', 'CLA'],
-            'Porsche' => ['911', 'Cayman', 'Boxster'],
+            'Porsche' => ['911'],
             'Volkswagen' => ['Golf', 'Polo', 'Passat'],
-            'Toyota' => ['Yaris', 'Corolla', 'Supra'],
+            'Toyota' => ['Yaris', 'Corolla', 'Prius'],
             'Renault' => ['Clio', 'Megane', 'Captur'],
             'Peugeot' => ['208', '308', '3008'],
             'Ford' => ['Fiesta', 'Focus', 'Mustang'],
             'Honda' => ['Civic', 'Jazz', 'CR-V'],
+            'Tesla' => ['Model 3', 'Model S', 'Model Y'],
+            'Mazda' => ['MX-5', 'CX-5', 'CX-30'],
+            'Nissan' => ['Juke', 'Micra', 'Qashqai'],
         ];
 
         for ($i = 0; $i < 30; $i++) {
@@ -63,6 +63,17 @@ class AppFixtures extends Fixture
             );
             $annonce->setDescription(
                 $faker->paragraph(4)
+            );
+            $brand = strtolower($marque);
+
+            $model = strtolower(
+                str_replace(' ', '-', $annonce->getModele())
+            );
+
+            $annonce->setImage(
+                'https://dobbygl.github.io/allbrands-api/v1/images/'
+                . $brand . '/'
+                . $model . '/medium.webp'
             );
 
             $manager->persist($annonce);
