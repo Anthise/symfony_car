@@ -217,3 +217,169 @@ footer {
     text-align: center;
     padding: 20px;
 }
+
+@media screen and (max-width: 1024px) {
+    .annonces {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+        padding: 20px;
+    }
+
+    .acceuil {
+        padding: 150px 5%;
+        gap: 30px;
+    }
+
+    .detail-contenu {
+        gap: 25px;
+    }
+
+    nav {
+        padding: 0 5%;
+    }
+
+    nav ul {
+        gap: 15px;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    nav {
+        height: auto;
+        min-height: 80px;
+        justify-content: center;
+        padding: 20px;
+    }
+
+    nav ul {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    nav a {
+        font-size: 16px;
+        padding: 5px;
+    }
+
+    .acceuil {
+        flex-direction: column;
+        justify-content: center;
+        text-align: center;
+        padding: 100px 20px;
+        gap: 30px;
+    }
+
+    .acceuil h1 {
+        font-size: 28px;
+    }
+
+    .annonces {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 20px;
+        gap: 20px;
+    }
+
+    .annonce {
+        padding: 20px;
+    }
+
+    .annonce img {
+        height: 250px;
+    }
+
+    .detail-voiture {
+        margin: 20px auto;
+        padding: 20px;
+    }
+
+    .detail-contenu {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+    }
+
+    .detail-informations {
+        padding: 20px;
+    }
+
+    .detail-informations h2 {
+        font-size: 26px;
+    }
+
+    .detail-description,
+    .detail-options {
+        margin-top: 25px;
+    }
+
+    .ajout-voiture {
+        margin: 20px auto;
+        padding: 15px;
+    }
+
+    .ajout-voiture form {
+        padding: 20px;
+    }
+
+    .ajout-voiture h1 {
+        font-size: 25px;
+    }
+
+    .pagination {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    footer {
+        font-size: 14px;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    nav ul {
+        gap: 10px;
+    }
+
+    nav a {
+        font-size: 14px;
+    }
+
+    .acceuil {
+        padding: 80px 15px;
+    }
+
+    .acceuil h1 {
+        font-size: 24px;
+    }
+
+    .annonces {
+        padding: 15px;
+    }
+
+    .annonce {
+        padding: 15px;
+    }
+
+    .annonce img {
+        height: 180px;
+    }
+
+    .annonce h2 {
+        font-size: 20px;
+    }
+
+    .detail-informations {
+        padding: 15px;
+    }
+
+    .ajout-voiture form {
+        padding: 15px;
+    }
+
+    .error-page h1 {
+        font-size: 90px;
+    }
+
+    .error-page h2 {
+        font-size: 24px;
+    }
+}
