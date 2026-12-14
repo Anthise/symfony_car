@@ -3,6 +3,7 @@
 namespace App\DataFixtures;
 
 use App\Entity\Annnonces;
+use App\Entity\Image;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Persistence\ObjectManager;
 use Faker\Factory;
@@ -31,26 +32,31 @@ class AppFixtures extends Fixture
             $annonce = new Annnonces();
 
             $marque = $faker->randomElement(array_keys($voitures));
+            $modele = $faker->randomElement($voitures[$marque]);
 
             $annonce->setMarque($marque);
-            $annonce->setModele(
-                $faker->randomElement($voitures[$marque])
-            );
+            $annonce->setModele($modele);
+
             $annonce->setKilometrage(
                 $faker->numberBetween(5000, 200000)
             );
+
             $annonce->setPrix(
                 $faker->numberBetween(5000, 100000)
             );
+
             $annonce->setNombreProprietaires(
                 $faker->numberBetween(1, 4)
             );
+
             $annonce->setCylindree(
                 $faker->numberBetween(1000, 4000)
             );
+
             $annonce->setPuissance(
                 $faker->numberBetween(75, 500)
             );
+
             $annonce->setCarburant(
                 $faker->randomElement([
                     'Essence',
@@ -58,25 +64,29 @@ class AppFixtures extends Fixture
                     'Hybride'
                 ])
             );
+
             $annonce->setAnneMiseEnCirculation(
                 $faker->numberBetween(2010, 2026)
             );
+
             $annonce->setDescription(
                 $faker->paragraph(4)
             );
-            $brand = strtolower($marque);
 
-            $model = strtolower(
-                str_replace(' ', '-', $annonce->getModele())
-            );
+            $brand = strtolower($marque);
+            $model = strtolower(str_replace(' ', '-', $modele));
 
             $annonce->setImage(
                 'https://dobbygl.github.io/allbrands-api/v1/images/'
                 . $brand . '/'
                 . $model . '/medium.webp'
             );
+
             $annonce->setTransmission(
-                $faker->randomElement(['Manuelle', 'Automatique'])
+                $faker->randomElement([
+                    'Manuelle',
+                    'Automatique'
+                ])
             );
 
             $annonce->setOptions(
@@ -91,8 +101,22 @@ class AppFixtures extends Fixture
                     'Jantes en aluminium'
                 ], 4))
             );
-            
+
             $manager->persist($annonce);
+
+            for ($j = 0; $j < 4; $j++) {
+
+                $image = new Image();
+
+                $image->setUrl(
+                    'https://picsum.photos/seed/'
+                    . $i . '-' . $j . '/800/500'
+                );
+
+                $image->setAnnonce($annonce);
+
+                $manager->persist($image);
+            }
         }
 
         $manager->flush();

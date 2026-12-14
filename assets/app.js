@@ -7,3 +7,9 @@
 import './styles/app.css';
 
 console.log('This log comes from assets/app.js - welcome to AssetMapper! 🎉');
+
+document.querySelectorAll('.galerie img').forEach(image => {
+    image.addEventListener('click', () => {
+        document.querySelector('#image-principale').src = image.src;
+    });
+});

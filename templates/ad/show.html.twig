@@ -21,9 +21,31 @@
         <div class="detail-contenu">
 
             <div class="detail-images">
+
                 <img class="image-couverture"
+                     id="image-principale"
                      src="{{ annonce.image }}"
                      alt="{{ annonce.marque }} {{ annonce.modele }}">
+
+                <div class="galerie">
+
+                    <img src="{{ annonce.image }}"
+                         alt="Photo de couverture">
+
+                    {% for image in annonce.images %}
+
+                        <img src="{{ image.url }}"
+                             alt="{{ annonce.marque }} {{ annonce.modele }}"
+                             loading="lazy">
+
+                    {% else %}
+
+                        <p>Aucune image supplémentaire.</p>
+
+                    {% endfor %}
+
+                </div>
+
             </div>
 
             <div class="detail-informations">
