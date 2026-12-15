@@ -7,6 +7,7 @@ use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\Form\Extension\Core\Type\UrlType;
+use Symfony\Component\Form\Extension\Core\Type\CollectionType;
 
 class AnnnoncesType extends AbstractType
 {
@@ -29,6 +30,21 @@ class AnnnoncesType extends AbstractType
             ])
             ->add('transmission')
             ->add('options')
+            ->add('galerie', CollectionType::class, [
+                    'entry_type' => UrlType::class,
+                    'entry_options' => [
+                        'label' => false,
+                        'attr' => [
+                            'placeholder' => 'https://...',
+                        ],
+                    ],
+                    'mapped' => false,
+                    'required' => false,
+                    'allow_add' => true,
+                    'allow_delete' => true,
+                    'prototype' => true,
+                    'label' => 'Galerie de photos',
+                ])
         ;
     }
 

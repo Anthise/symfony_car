@@ -10,6 +10,7 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Routing\Attribute\Route;
+use App\Entity\Image;
 
 class AdController extends AbstractController
 {
@@ -30,26 +31,39 @@ class AdController extends AbstractController
     }
 
     #[Route('/ad/new', name: 'app_ad_new')]
-    public function new(
-        Request $request,
-        EntityManagerInterface $manager
-    ): Response
-    {
-        $annonce = new Annnonces();
+public function new(Request $request, EntityManagerInterface $manager): Response
+{
+    $annonce = new Annnonces();
 
-        $form = $this->createForm(AnnnoncesType::class, $annonce);
+    $form = $this->createForm(AnnnoncesType::class, $annonce);
+    $form->handleRequest($request);
 
-        $form->handleRequest($request);
+    if ($form->isSubmitted() && $form->isValid()) {
 
-        if ($form->isSubmitted() && $form->isValid()) {
-            $manager->persist($annonce);
-            $manager->flush();
+        $manager->persist($annonce);
 
-            return $this->redirectToRoute('app_ad');
+        $photos = $form->get('galerie')->getData();
+
+        foreach ($photos as $url) {
+
+            if (empty($url)) {
+                continue;
+            }
+
+            $image = new Image();
+            $image->setUrl($url);
+            $image->setAnnonce($annonce);
+
+            $manager->persist($image);
         }
 
-        return $this->render('ad/new.html.twig', [
-            'form' => $form->createView(),
-        ]);
+        $manager->flush();
+
+        return $this->redirectToRoute('app_ad');
     }
+
+    return $this->render('ad/new.html.twig', [
+        'form' => $form->createView(),
+    ]);
+}
 }

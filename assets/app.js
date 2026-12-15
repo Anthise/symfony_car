@@ -13,3 +13,38 @@ document.querySelectorAll('.galerie img').forEach(image => {
         document.querySelector('#image-principale').src = image.src;
     });
 });
+
+const galerie = document.querySelector('#annnonces_galerie');
+const boutonAjouter = document.querySelector('#ajouter-photo');
+
+if (galerie && boutonAjouter) {
+
+    let index = galerie.children.length;
+
+    boutonAjouter.addEventListener('click', () => {
+
+        const champ = document.createElement('div');
+
+        champ.classList.add('champ-photo');
+
+        champ.innerHTML = galerie.dataset.prototype
+            .replace(/__name__/g, index);
+
+        const boutonSupprimer = document.createElement('button');
+
+        boutonSupprimer.type = 'button';
+        boutonSupprimer.textContent = '×';
+        boutonSupprimer.classList.add('supprimer-photo');
+        boutonSupprimer.setAttribute('aria-label', 'Supprimer la photo');
+
+        boutonSupprimer.addEventListener('click', () => {
+            champ.remove();
+        });
+
+        champ.appendChild(boutonSupprimer);
+
+        galerie.appendChild(champ);
+
+        index++;
+    });
+}
